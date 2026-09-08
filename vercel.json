@@ -1,0 +1,9 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "cleanUrls": true,
+  "functions": {
+    "api/market-data.mjs": {
+      "maxDuration": 10
+    }
+  }
+}
