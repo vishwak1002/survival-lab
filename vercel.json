@@ -1,6 +1,8 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": null,
   "cleanUrls": true,
+  "buildCommand": "node -e \"console.log('Static files ready for Vercel.')\"",
   "functions": {
     "api/market-data.mjs": {
       "maxDuration": 10
