@@ -5,7 +5,7 @@
   "description": "Developer portfolio for Vishwasai Karnati",
   "scripts": {
     "dev": "node server.mjs",
-    "build": "node -e \"console.log('Portfolio: ready to deploy.')\"",
+    "build": "node build.mjs",
     "lint": "node --check app.js",
     "typecheck": "node --check app.js && node --check server.mjs && node --check api/market-data.mjs"
   }
