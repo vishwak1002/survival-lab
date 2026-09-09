@@ -1,16 +1,8 @@
-# Survival Lab
+# Vishwasai Karnati Portfolio
 
-Survival Lab is a historical-market paper-trading game. It makes a daily paper trade using only known historical data, settles it using the following trading session, and then applies a strict withdrawal rule.
+A minimalist developer portfolio for Vishwasai Karnati, focused on native development, applied AI, and product engineering.
 
-## Campaign rule
-
-1. The campaign starts a session with its carried balance.
-2. The strategy uses the selected analysis close and earlier daily candles only.
-3. It enters at the next session's open and exits at an intraday stop or close.
-4. The user withdraws the balance that existed at the beginning of that session.
-5. Only the remaining surplus carries over. A balance below one cent permanently ends the campaign.
-
-The browser requests the `/api/market-data` same-origin endpoint. Vercel serves that route as `api/market-data.mjs`, which fetches and caches daily candles from Yahoo Finance's chart endpoint. If it cannot load data, the UI switches to a clearly labelled generated demonstration dataset; it never presents fallback data as market data.
+The experience uses static HTML, CSS, and JavaScript. It includes system-aware light and dark themes, responsive layouts, reduced-motion support, scroll reveals, tactile pointer interactions, and locally optimized editorial imagery.
 
 ## Run locally
 
@@ -18,6 +10,14 @@ The browser requests the `/api/market-data` same-origin endpoint. Vercel serves 
 npm run dev
 ```
 
-## Deploy
+Then open [http://localhost:4173](http://localhost:4173).
 
-The app is ready for Vercel. It has no brokerage integration, makes no investment recommendation, and does not claim that the strategy can profit.
+## Structure
+
+- `index.html` contains the portfolio content and metadata.
+- `styles.css` contains the theme tokens, responsive layouts, and motion layer.
+- `app.js` contains theme persistence and interaction behavior.
+- `assets/` contains the generated, optimized portfolio photography.
+- `lab/` preserves the original Survival Lab as a linked project experiment.
+
+No runtime dependencies or external font requests are required for the portfolio page.

@@ -3,134 +3,271 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="A transparent historical paper-trading survival simulator." />
-    <title>Survival Lab — Paper trading, no second chances</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Fraunces:opsz,wght@9..144,600;9..144,700&display=swap" rel="stylesheet" />
+    <meta
+      name="description"
+      content="Vishwasai Karnati is a native developer and AI engineer building thoughtful iOS products, local AI systems, and useful software."
+    />
+    <meta name="theme-color" content="#11120f" />
+    <meta property="og:title" content="Vishwasai Karnati | Native developer and AI engineer" />
+    <meta
+      property="og:description"
+      content="Selected work in native development, applied AI, and product engineering."
+    />
+    <meta property="og:type" content="website" />
+    <title>Vishwasai Karnati | Native developer and AI engineer</title>
+    <script>document.documentElement.classList.add("js")</script>
+    <link rel="preload" href="assets/hero-material-study.jpg" as="image" fetchpriority="high" />
     <link rel="stylesheet" href="styles.css" />
+    <script src="app.js" defer></script>
   </head>
   <body>
-    <div class="noise" aria-hidden="true"></div>
-    <main class="shell">
-      <header class="topbar">
-        <a class="wordmark" href="#top" aria-label="Survival Lab home">
-          <span class="wordmark-mark">S</span>
-          <span>SURVIVAL LAB</span>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <header class="site-header" data-header>
+      <nav class="nav shell" aria-label="Primary navigation">
+        <a class="monogram" href="#top" aria-label="Vishwasai Karnati, home">
+          <span>VK</span>
         </a>
-        <p class="paper-badge"><span></span> PAPER ONLY · HISTORICAL SETTLEMENT</p>
-      </header>
 
-      <section class="hero" id="top">
-        <div>
-          <p class="eyebrow">THE DAILY PAYOUT EXPERIMENT</p>
-          <h1>Make the bet.<br /><em>Keep the remainder.</em></h1>
+        <div class="nav-links">
+          <a href="#work">Work</a>
+          <a href="#capabilities">Capabilities</a>
+          <a href="#about">About</a>
         </div>
-        <p class="hero-copy">A transparent simulator that chooses a paper trade using only prior closes, settles it on the next historical session, then applies your daily withdrawal rule.</p>
+
+        <div class="nav-actions">
+          <button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch color theme">
+            <span class="theme-toggle-label">Theme</span>
+            <span class="theme-switch" aria-hidden="true"><span></span></span>
+          </button>
+          <a
+            class="nav-contact"
+            href="https://in.linkedin.com/in/vishwasai-karnati-7a93a3182"
+            target="_blank"
+            rel="noreferrer"
+          >Contact</a>
+        </div>
+      </nav>
+    </header>
+
+    <main id="main">
+      <section class="hero shell" id="top" aria-labelledby="hero-title">
+        <div class="hero-copy">
+          <p class="eyebrow reveal">Native developer + AI engineer</p>
+          <h1 id="hero-title" class="reveal" style="--delay: 70ms">
+            <span class="hero-line">Native software.</span>
+            <span class="accent-word hero-line">Practical intelligence.</span>
+          </h1>
+          <p class="hero-intro reveal" style="--delay: 140ms">
+            iOS, AI systems, and product experiments shaped with an obsession for clarity, performance, and the last ten percent.
+          </p>
+          <div class="hero-actions reveal" style="--delay: 210ms">
+            <a class="button button-primary" href="#work"><span>View work</span><span aria-hidden="true">↘</span></a>
+            <a
+              class="text-link"
+              href="https://vishwasai.substack.com"
+              target="_blank"
+              rel="noreferrer"
+            >Read notes <span aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+
+        <figure class="hero-visual reveal" style="--delay: 120ms" data-tilt>
+          <div class="image-frame">
+            <img
+              src="assets/hero-material-study.jpg"
+              alt="A precise arrangement of graphite metal, glass, and chartreuse acrylic forms"
+              width="800"
+              height="1000"
+              fetchpriority="high"
+            />
+          </div>
+        </figure>
       </section>
 
-      <section class="rule-strip" aria-label="Campaign rule">
-        <div class="rule-step"><span>01</span><strong>Start</strong><small>Bot begins with its carried balance.</small></div>
-        <div class="rule-arrow" aria-hidden="true">→</div>
-        <div class="rule-step"><span>02</span><strong>Settle</strong><small>Next session's OHLC decides the paper result.</small></div>
-        <div class="rule-arrow" aria-hidden="true">→</div>
-        <div class="rule-step accent"><span>03</span><strong>Withdraw</strong><small>You take the opening balance. Only surplus lives on.</small></div>
+      <section class="current-strip" aria-label="Current focus">
+        <div class="shell current-grid">
+          <p>Currently</p>
+          <p>Building private AI systems on Apple Silicon and dependable native experiences.</p>
+          <p class="availability">Open to thoughtful work</p>
+        </div>
       </section>
 
-      <section class="control-deck" aria-label="Simulation controls">
-        <div class="field field-wide">
-          <label for="symbols">Watchlist</label>
-          <input id="symbols" value="SPY, QQQ, AAPL, MSFT, NVDA" autocomplete="off" spellcheck="false" />
-          <span class="field-hint">US tickers, comma separated</span>
-        </div>
-        <div class="field">
-          <label for="stake">Opening stake</label>
-          <div class="input-prefix"><span>$</span><input id="stake" value="20.00" inputmode="decimal" /></div>
-        </div>
-        <div class="field">
-          <label for="allocation">Trade allocation</label>
-          <div class="input-suffix"><input id="allocation" value="85" inputmode="decimal" /><span>%</span></div>
-        </div>
-        <div class="field">
-          <label for="stop">Intraday stop</label>
-          <div class="input-suffix"><input id="stop" value="2.5" inputmode="decimal" /><span>%</span></div>
-        </div>
-        <div class="field field-date">
-          <label for="simulation-date">Analysis close</label>
-          <input id="simulation-date" type="date" />
-          <span class="field-hint">Decision uses this day and earlier</span>
-        </div>
-        <button class="load-button" id="load-data" type="button">Load market data <span>↗</span></button>
-      </section>
+      <section class="work-section shell" id="work" aria-labelledby="work-title">
+        <header class="section-heading reveal">
+          <h2 id="work-title">Selected work</h2>
+          <p>Projects where hard technical constraints became clear, usable products.</p>
+        </header>
 
-      <section class="status-row" aria-live="polite">
-        <div id="data-status" class="data-status"><span class="status-dot loading"></span> Preparing historical price feed…</div>
-        <div class="as-of" id="as-of">No data loaded</div>
-      </section>
-
-      <section class="dashboard" aria-label="Campaign dashboard">
-        <article class="balance-card">
-          <p class="card-label">BOT BALANCE · NEXT SESSION</p>
-          <div class="balance-value" id="balance-value">$20.00</div>
-          <div class="balance-meta"><span id="balance-change">Initial capital</span><span class="live-label" id="life-label">ALIVE</span></div>
-          <div class="balance-track"><span id="balance-track-fill"></span></div>
-          <p class="balance-footnote">The opening balance is withdrawn after settlement. This figure is the amount that remains for tomorrow.</p>
-        </article>
-
-        <article class="decision-card">
-          <div class="card-heading"><p class="card-label">NEXT DECISION</p><span class="strategy-tag">MOMENTUM / 5–20</span></div>
-          <div id="decision-empty" class="decision-empty">Load data to inspect the last known close and form a paper trade.</div>
-          <div id="decision-content" class="decision-content hidden">
-            <div class="instrument-line"><span class="ticker" id="decision-ticker">—</span><span class="signal" id="decision-signal">—</span></div>
-            <p class="decision-reason" id="decision-reason">—</p>
-            <dl class="decision-stats">
-              <div><dt>Known close</dt><dd id="decision-close">—</dd></div>
-              <div><dt>5d change</dt><dd id="decision-momentum">—</dd></div>
-              <div><dt>20d trend</dt><dd id="decision-trend">—</dd></div>
-            </dl>
+        <article class="featured-project reveal">
+          <a
+            class="project-media spotlight"
+            href="https://vishwasai.substack.com"
+            target="_blank"
+            rel="noreferrer"
+            aria-label="Read about Local AI on Apple Silicon"
+          >
+            <img
+              src="assets/local-ai-study.jpg"
+              alt="Machined metal modules surrounding a compact local compute object"
+              width="1400"
+              height="876"
+              loading="lazy"
+            />
+          </a>
+          <div class="project-info">
+            <div>
+              <p class="project-type">Local AI system</p>
+              <h3>AI that never leaves the Mac.</h3>
+            </div>
+            <p>
+              A private agentic coding setup built on MLX, Qwen, and a macOS LaunchAgent, tuned for fast local inference without cloud dependency.
+            </p>
+            <a class="round-link" href="https://vishwasai.substack.com" target="_blank" rel="noreferrer" aria-label="Read the local AI case study">
+              <span aria-hidden="true">↗</span>
+            </a>
           </div>
         </article>
 
-        <article class="payout-card">
-          <p class="card-label">SURVIVAL MATH</p>
-          <div class="math-line"><span>Required settlement</span><strong id="required-settlement">$40.00</strong></div>
-          <div class="math-line muted"><span>To retain today’s balance</span><strong>2× opening stake</strong></div>
-          <p>Positive surplus survives. Repeating today’s balance requires a 100% gross daily return, before costs.</p>
-        </article>
+        <div class="project-pair">
+          <article class="project-card reveal">
+            <a
+              class="project-media spotlight"
+              href="https://in.linkedin.com/in/vishwasai-karnati-7a93a3182"
+              target="_blank"
+              rel="noreferrer"
+              aria-label="See Vishwasai's Core Bluetooth work"
+            >
+              <img
+                src="assets/ble-study.jpg"
+                alt="Two machined modules connected by a translucent chartreuse bridge"
+                width="1400"
+                height="876"
+                loading="lazy"
+              />
+            </a>
+            <div class="compact-project-info">
+              <p class="project-type">Native systems</p>
+              <h3>Making BLE behavior predictable.</h3>
+              <p>Exploration and writing around Core Bluetooth, GATT lifecycles, and the edge cases that make connected products difficult.</p>
+              <a
+                class="text-link"
+                href="https://in.linkedin.com/in/vishwasai-karnati-7a93a3182"
+                target="_blank"
+                rel="noreferrer"
+              >View profile <span aria-hidden="true">↗</span></a>
+            </div>
+          </article>
+
+          <article class="project-card lab-card reveal" style="--delay: 90ms">
+            <a class="lab-preview spotlight" href="lab/" aria-label="Open Survival Lab">
+              <div class="lab-title-row">
+                <span>Survival Lab</span>
+                <span>Paper only</span>
+              </div>
+              <div class="lab-plot" aria-hidden="true">
+                <span class="plot-line plot-a"></span>
+                <span class="plot-line plot-b"></span>
+                <span class="plot-line plot-c"></span>
+                <span class="plot-line plot-d"></span>
+                <span class="plot-marker"></span>
+              </div>
+              <p class="lab-equation">settlement - withdrawal = tomorrow</p>
+            </a>
+            <div class="compact-project-info">
+              <p class="project-type">Product experiment</p>
+              <h3>Paper trading, no second chances.</h3>
+              <p>A transparent historical simulator that turns risk rules into an interface you can inspect, change, and understand.</p>
+              <a class="text-link" href="lab/">Open experiment <span aria-hidden="true">↗</span></a>
+            </div>
+          </article>
+        </div>
       </section>
 
-      <section class="campaign-panel">
-        <div class="campaign-heading">
-          <div><p class="eyebrow">HISTORICAL RUNNER</p><h2>Walk it forward, one session at a time.</h2></div>
-          <div class="button-group">
-            <button class="button secondary" id="reset" type="button">Reset</button>
-            <button class="button secondary" id="run-three" type="button">Run 3 sessions</button>
-            <button class="button primary" id="run-next" type="button">Settle next session <span>→</span></button>
+      <section class="capabilities-section" id="capabilities" aria-labelledby="capabilities-title">
+        <div class="shell capabilities-layout">
+          <div class="capabilities-intro reveal">
+            <p class="eyebrow">Capabilities</p>
+            <h2 id="capabilities-title">Three disciplines.<br />One build instinct.</h2>
+            <p>I move from low-level behavior to the interface a person actually touches.</p>
           </div>
-        </div>
-        <div class="runner-grid">
-          <div class="ledger-wrap">
-            <table class="ledger">
-              <thead><tr><th>Session</th><th>Paper bet</th><th>Settlement</th><th>You take</th><th>Tomorrow</th></tr></thead>
-              <tbody id="ledger-body">
-                <tr class="empty-row"><td colspan="5">Your campaign ledger will appear here.</td></tr>
-              </tbody>
-            </table>
+
+          <div class="capability-list">
+            <article class="capability reveal">
+              <h3>Native systems</h3>
+              <p>Swift, SwiftUI, UIKit, Combine, Core Bluetooth</p>
+            </article>
+            <article class="capability reveal">
+              <h3>Applied AI</h3>
+              <p>Local inference, agents, RAG, model integration, evaluation</p>
+            </article>
+            <article class="capability reveal">
+              <h3>Product engineering</h3>
+              <p>TypeScript, APIs, rapid prototyping, deployment, technical writing</p>
+            </article>
           </div>
-          <aside class="method-note">
-            <p class="card-label">WHAT THIS TESTS</p>
-            <p>The signal sees only data through the chosen analysis close. It enters at the following session’s open and exits at a stop or close. It does not know tomorrow.</p>
-            <div class="method-rule"></div>
-            <p class="tiny">Prices are fetched from Yahoo Finance’s chart endpoint when available. Offline mode is clearly labelled and uses generated demonstration candles—not live prices. This is a game and research aid, not investment advice.</p>
-          </aside>
         </div>
       </section>
 
-      <footer>
-        <span>Survival Lab / v0.1</span>
-        <span>PAST RESULTS DO NOT PREDICT FUTURE RESULTS</span>
-      </footer>
+      <section class="about-section shell" id="about" aria-labelledby="about-title">
+        <div class="about-statement reveal">
+          <p>The last ten percent is where software becomes a product.</p>
+        </div>
+
+        <div class="about-copy reveal">
+          <h2 id="about-title">I care about the parts users cannot name.</h2>
+          <p>
+            The transition that feels right. The background process that stays out of the way. The system boundary that keeps private data private.
+          </p>
+          <p>
+            My work sits between native development and applied AI, with a bias toward building, testing, and explaining the result clearly.
+          </p>
+        </div>
+
+        <div class="principles" aria-label="Working principles">
+          <div class="principle reveal">
+            <span>Clarity</span>
+            <p>Make the model understandable.</p>
+          </div>
+          <div class="principle reveal" style="--delay: 60ms">
+            <span>Restraint</span>
+            <p>Add only what earns its place.</p>
+          </div>
+          <div class="principle reveal" style="--delay: 120ms">
+            <span>Ownership</span>
+            <p>Stay with the difficult edge cases.</p>
+          </div>
+          <div class="principle reveal" style="--delay: 180ms">
+            <span>Curiosity</span>
+            <p>Follow the behavior to its source.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="contact-section" aria-labelledby="contact-title">
+        <div class="shell contact-layout reveal">
+          <p class="contact-kicker">Have a hard problem?</p>
+          <h2 id="contact-title">Let’s build something worth caring about.</h2>
+          <a
+            class="button button-light"
+            href="https://in.linkedin.com/in/vishwasai-karnati-7a93a3182"
+            target="_blank"
+            rel="noreferrer"
+          ><span>Contact</span><span aria-hidden="true">↗</span></a>
+        </div>
+      </section>
     </main>
-    <script type="module" src="app.js"></script>
+
+    <footer class="site-footer">
+      <div class="shell footer-grid">
+        <a class="footer-name" href="#top">Vishwasai Karnati</a>
+        <p>Native development + applied AI</p>
+        <div class="footer-links">
+          <a href="https://vishwasai.substack.com" target="_blank" rel="noreferrer">Substack</a>
+          <a href="https://in.linkedin.com/in/vishwasai-karnati-7a93a3182" target="_blank" rel="noreferrer">LinkedIn</a>
+        </div>
+        <p class="footer-note">Static HTML, CSS, and JavaScript.</p>
+      </div>
+    </footer>
   </body>
 </html>
