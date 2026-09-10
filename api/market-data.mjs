@@ -8,8 +8,7 @@ function validSymbols(raw) {
 async function fetchSymbol(symbol) {
   const existing = cache.get(symbol);
   if (existing && Date.now() - existing.savedAt < CACHE_TTL_MS) return existing.rows;
-  const url = `https://query1.finance.yahoo.com/v8/finance/chart/${encodeURIComponent(symbol)}?range=18mo&interval=1d&includePrePost=false`;
-  const response = await fetch(url, { headers: { "user-agent": "SurvivalLab/0.1 historical-paper-simulator" } });
+  const response = await fetch(`https://query1.finance.yahoo.com/v8/finance/chart/${encodeURIComponent(symbol)}?range=18mo&interval=1d&includePrePost=false`, { headers: { "user-agent": "SurvivalLab/0.1 historical-paper-simulator" } });
   if (!response.ok) throw new Error(`${symbol} returned ${response.status}`);
   const payload = await response.json();
   const result = payload?.chart?.result?.[0];
