@@ -65,7 +65,7 @@
 
       <section class="status-row" aria-live="polite">
         <div id="data-status" class="data-status"><span class="status-dot loading"></span> Preparing historical price feed…</div>
-        <div class="as-of" id="as-of">No data loaded</div>
+        <div class="status-cluster"><div class="campaign-progress" id="campaign-progress">0/4 sessions · READY</div><div class="as-of" id="as-of">No data loaded</div></div>
       </section>
 
       <section class="dashboard" aria-label="Campaign dashboard">
@@ -101,17 +101,15 @@
 
       <section class="campaign-panel">
         <div class="campaign-heading">
-          <div><p class="eyebrow">HISTORICAL RUNNER</p><h2>Walk it forward, one session at a time.</h2></div>
+          <div><p class="eyebrow">HISTORICAL RUNNER</p><h2>Four sessions. Settled automatically.</h2></div>
           <div class="button-group">
-            <button class="button secondary" id="reset" type="button">Reset</button>
-            <button class="button secondary" id="run-three" type="button">Run 3 sessions</button>
-            <button class="button primary" id="run-next" type="button">Settle next session <span>→</span></button>
+            <button class="button primary" id="reset" type="button">Restart campaign <span>↻</span></button>
           </div>
         </div>
         <div class="runner-grid">
           <div class="ledger-wrap">
             <table class="ledger">
-              <thead><tr><th>Session</th><th>Paper bet</th><th>Settlement</th><th>You take</th><th>Tomorrow</th></tr></thead>
+              <thead><tr><th>Session</th><th>Decision</th><th>Entry</th><th>Exit / stop</th><th>Settlement</th><th>You take</th><th>Carried balance</th></tr></thead>
               <tbody id="ledger-body">
                 <tr class="empty-row"><td colspan="5">Your campaign ledger will appear here.</td></tr>
               </tbody>
@@ -122,6 +120,7 @@
             <p>The signal sees only data through the chosen analysis close. It enters at the following session’s open and exits at a stop or close. It does not know tomorrow.</p>
             <div class="method-rule"></div>
             <p class="tiny">Prices are fetched from Yahoo Finance’s chart endpoint when available. Offline mode is clearly labelled and uses generated demonstration candles—not live prices. This is a game and research aid, not investment advice.</p>
+            <p class="tiny">The browser settles four sessions while this page is open, saves every event locally, and resumes a surviving campaign when reopened. A closed browser cannot run unattended; true daily automation needs server-side storage and scheduling.</p>
           </aside>
         </div>
       </section>

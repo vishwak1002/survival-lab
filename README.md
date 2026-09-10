@@ -12,6 +12,8 @@ Survival Lab is a historical-market paper-trading game. It makes a daily paper t
 
 The browser requests the `/api/market-data` same-origin endpoint. Vercel serves that route as `api/market-data.mjs`, which fetches and caches daily candles from Yahoo Finance's chart endpoint. If it cannot load data, the UI switches to a clearly labelled generated demonstration dataset; it never presents fallback data as market data.
 
+Once data loads, the browser automatically settles a four-session campaign. Each row records the decision, entry, exit or stop, settlement, withdrawal, and carried balance. A surviving campaign is saved in `localStorage` and restored when the app is reopened; a campaign that reaches zero remains permanently dead. Closing the browser pauses execution, so true unattended daily running would require server-side storage and scheduling.
+
 ## Run locally
 
 ```bash
